@@ -1,47 +1,43 @@
-# yuchan - Backend x AI
+# yuchan27.github.io
 
-Personal portfolio of Yu-Cheng Chien / yuchan. NKUST Computer Science and Information Engineering, Year 4.
+Personal site of Yu-Cheng Chien (yuchan), a fourth-year CSIE student at NKUST who works on backends.
 
-[English website](https://yuchan27.github.io/?lang=en) | [Traditional Chinese website](https://yuchan27.github.io/zh/?lang=zh) | [Email](mailto:wuwu6249@gmail.com)
+[English](https://yuchan27.github.io/?lang=en) | [繁體中文](https://yuchan27.github.io/zh/?lang=zh) | [wuwu6249@gmail.com](mailto:wuwu6249@gmail.com)
 
-## Contact and language update (2.1)
+## The idea
 
-This update preserves the restored v2 design: black background, warm accents, animated knot, project illustrations and native expandable notes. `assets/site.css` is unchanged from commit `beffba34ec596366804025e12882e96e224b47c8`.
+A magazine about one building, seen at night. The cover is a 3D model in which each room is a project. A breadth-first search, as in [Fire Vision Command Center](https://github.com/yuchan27/Vision-Communication-Routing-based-on-Sensor-Fusion), leads R-17, the knight from [Wasteland Recycler](https://github.com/yuchan27/Game), to the exit. Visitors set corridors on fire and he finds another way. Colour comes only from light: green is the way out, orange is fire.
 
-- Textual EN / Traditional Chinese navigation at the top. Both pages contain fully rendered HTML and work without a translation service. Initial root content is English; optional local storage remembers explicit language choices. `?lang=en` and `?lang=zh` links override preferences.
-- `wuwu6249@gmail.com` is visible in the hero and contact section, with mailto links and a copy-email control.
-- Emoji and glyph-based UI icons have been replaced with local, single-color SVGs or plain text. No icon font, flag emoji or external icon library is required.
-- `assets/enhancements.css` adds only icon, contact and language-control styles, plus wrapping adjustments for translated text.
+Inside: a camera and model comparison, a map of the game to move across, and typed commands that are proposed, checked and then accepted, as in [Cat Future Lab](https://github.com/yuchan27/Anime_Cat). The light switch turns the night edition into a daylight one.
 
-The headings, project titles and decorative English captions remain part of the shared visual identity. The Chinese page retains the original English project titles with Chinese descriptions; the English page translates navigation, biography, skills, project descriptions and engineering notes.
+## Editing
 
-## Edit and publish
-
-- `index.html`: English page.
-- `zh/index.html`: Traditional Chinese page.
-- `assets/site.css`: original v2 styling; keep unchanged unless a redesign is requested.
-- `assets/enhancements.css`: small additions.
-- `assets/site.js`: original interactions and artwork, with localized messages and email copy.
-- `assets/language.js`: optional preference handling and language-link anchors.
+| File | What it is |
+| --- | --- |
+| `src/content.mjs` | All copy, in English and Chinese |
+| `scripts/build.mjs` | The page template |
+| `src/scene.js` | The cover model (Three.js), bundled into `assets/scene.js` |
+| `assets/site.css`, `assets/site.js` | Styles and the other interactions |
+| `index.html`, `zh/index.html` | Built pages. Don't edit by hand |
 
 ```sh
-npm test
-python -m http.server 8080
+npm run build    # after changing copy or the template
+npm test         # links, images, fonts, pages up to date
+npm start        # http://localhost:8080
+npm install && npm run bundle   # after changing src/scene.js
+npm run lines    # line-break audit, needs Playwright and `npm start`
 ```
 
-No dependency installation or build step is required. GitHub Pages publishes **main / (root)**; `.nojekyll` is retained. The custom GitHub workflow validates the files, while GitHub's native Pages workflow publishes them.
+GitHub Pages publishes `main` from the root, including the built files.
 
-## Validation
+### Line breaks
 
-`npm test` checks both language pages, local links and anchors, six project entries, email links, script syntax and absence of emoji glyphs. The exact submitted English page, Chinese page and main JavaScript were hash-matched to the locally tested files.
+Chinese text breaks only where the copy has a `|`, after punctuation, or at a space. `~` is a space that never breaks. `npm run lines` measures every line at 12 widths from 320 to 1920px and reports short last lines, split phrases, overlaps and overflow.
 
-The pages were rendered in Chromium from in-memory HTML/CSS/JS at 320, 390, 560, 640, 768, 1024, 1440 and 1920px, in both languages. Those 16 layouts passed horizontal-overflow checks, project filtering, native details, mobile menu checks where applicable, and clipboard-unavailable fallback messages. Both static pages also retained their content with JavaScript disabled. Actual network navigation and successful system clipboard writes were not verified in that restricted browser environment.
+### Fonts
 
-## UI references
+Newsreader, Hanken Grotesk, Chiron Sung HK and Chiron Hei HK, all under the SIL Open Font License, are cut down to the characters the site uses. If new Chinese copy needs more, `npm test` says so; then run `scripts/fonts.py`.
 
-The additions follow the use of explicit text labels and decorative SVGs documented in GitHub Primer, and visible language links documented by W3C Internationalization. These are interaction references, not a claim of copying a portfolio or winning an award.
+## Notes
 
-- https://primer.style/accessibility/patterns/primer-components/icons/
-- https://www.w3.org/International/questions/qa-navigation-select
-
-No tracking scripts, model calls, microphone access, private project source, credentials or customer data are included. Project artwork is conceptual rather than live service telemetry.
+Without WebGL or JavaScript, the rooms become a plain list of links. Projects without a code link are private, so the site only describes them. There is no tracking and nothing is loaded from other sites.

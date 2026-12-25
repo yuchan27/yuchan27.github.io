@@ -1,6 +1,8 @@
 /* Static, fully rendered language pages. No flag icons or translation service. */
 (() => {
   'use strict';
+  // Restore the light switch before first paint.
+  try { if (localStorage.getItem('yuchan-lights') === 'on') document.documentElement.dataset.lights = 'on'; } catch { /* optional */ }
   const key = 'yuchan-language';
   const url = new URL(location.href);
   const normalize = value => value === 'en' ? 'en' : /^zh(?:-|$)/i.test(value || '') ? 'zh' : null;
