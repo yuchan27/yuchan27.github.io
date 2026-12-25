@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { en, zh, rooms, links } from '../src/content.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const V = '4.1.0';
+const V = '4.1.1';
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Text with line-break marks, as HTML. */
 const t = s => esc(s).replace(/~/g, '&nbsp;').replace(/\|/g, '<wbr>')

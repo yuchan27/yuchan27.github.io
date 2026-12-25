@@ -39,7 +39,7 @@ export const en = {
   nav: { work: 'Work', about: 'About', contact: 'Contact' }, navLabel: 'Main',
   langLabel: 'Language',
   lights: ['Lights on', 'Lights off'], // label at night, label by day
-  hero: ['I build backends', 'that get things where', 'they need to go.'], // one entry per line
+  hero: ['I build backends that get', 'things where they need to go.'], // one entry per line
   intro: 'I’m Yu-Cheng Chien. Call me yuchan. Fourth-year computer science student at NKUST, working on backends for search, realtime voice and health~data.',
   plan: {
     label: 'A model of my work, as a building',
@@ -138,7 +138,7 @@ export const zh = {
   nav: { work: '作品', about: '關於', contact: '聯絡' }, navLabel: '主選單',
   langLabel: '語言',
   lights: ['開燈', '關燈'],
-  hero: ['我寫後端，', '把資料送到', '對的地方。'],
+  hero: ['我寫後端，', '把資料送到對的地方。'],
   intro: '嗨，|我是~Yu-Cheng~Chien，|叫我~yuchan~就好。|我在|高雄科技大學|念資工，|今年大四。|平常寫後端，|做搜尋、|語音通話，|也整理|健康資料。',
   plan: {
     label: '我的作品，一棟建築模型',
