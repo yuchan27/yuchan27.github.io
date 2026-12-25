@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { en, zh, rooms, links } from '../src/content.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const V = '4.0.0';
+const V = '4.1.0';
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Text with line-break marks, as HTML. */
 const t = s => esc(s).replace(/~/g, '&nbsp;').replace(/\|/g, '<wbr>')
@@ -174,8 +174,8 @@ function page(c) {
     </form>
   </article>
 
-  <div class="back-pages wrap">
-    <article id="food">
+  <div class="back-pages">
+    <article class="food wrap" id="food">
       <h3>${lines(c.food.h)}</h3>
       <div class="copy">
         ${paras(c.food.p)}
@@ -183,7 +183,7 @@ function page(c) {
         ${ext(links.food, c.source)}
       </div>
     </article>
-    <section class="more" aria-labelledby="more-title">
+    <section class="more wrap" aria-labelledby="more-title">
       <h3 id="more-title">${c.more.h}</h3>
       <ul>
         ${c.more.items.map(([k, n, d]) => `<li>${ext(links[k], n)}<p>${t(d)}</p></li>`).join('\n        ')}
