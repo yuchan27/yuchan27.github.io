@@ -65,7 +65,7 @@ export const en = {
     cap: 'Drag to compare. Simulated image, not a real~fire.',
   },
   closed: {
-    h: ['Private projects'],
+    h: ['Private projects'], note: 'The animations are illustrations. They use no real~data.', ask: 'Search again',
     items: [
       ['rag', 'Hybrid search', 'Keyword and vector search run together. Results are merged and reranked before the model reads them. Tenants stay isolated, and search still works if the reranker~fails.', 'TypeScript, PostgreSQL, pgvector, BGE reranker'],
       ['voice', 'Realtime voice calls', 'Twilio streams call audio to Node.js over WebSocket and on to a realtime voice model, both ways. The focus is conversation state, dropped connections and~latency.', 'Node.js, WebSocket, Twilio, Realtime API'],
@@ -164,7 +164,7 @@ export const zh = {
     cap: '左右拖拖看。|這是模擬畫面，|不是|真的失火。',
   },
   closed: {
-    h: ['沒公開的專案'],
+    h: ['沒公開的專案'], note: '動畫只是示意，|沒有用到|真實資料。', ask: '再搜一次',
     items: [
       ['rag', '混合搜尋', '關鍵字|和向量|一起搜，|合併後|重新排序，|最後才|交給模型。|每個租戶的|資料|都分開；|就算|重排序|掛了，|搜尋|還是能用。', 'TypeScript、PostgreSQL、pgvector、BGE~reranker'],
       ['voice', '即時語音通話', '打電話|就能跟~AI~講話。|Twilio~把聲音|傳到~Node.js，|再接上|即時語音模型。|我特別在意|對話狀態、|斷線|和延遲。', 'Node.js、WebSocket、Twilio、Realtime~API'],

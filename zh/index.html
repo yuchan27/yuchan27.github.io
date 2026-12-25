@@ -19,15 +19,16 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/chiron-sung.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=4.1.1">
+<link rel="stylesheet" href="/assets/site.css?v=5.0.0">
 <noscript><style>.stage{display:none}.rooms{position:static;display:flex;flex-wrap:wrap;gap:6px 32px;padding:32vw var(--edge) 60px}.room{position:static;visibility:visible}</style></noscript>
-<script src="/assets/language.js?v=4.1.1"></script>
-<script defer src="/assets/site.js?v=4.1.1"></script>
+<script src="/assets/language.js?v=5.0.0"></script>
+<script defer src="/assets/site.js?v=5.0.0"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
 <main id="main">
-<section class="cover" id="top" aria-labelledby="hero-title">
+<section class="track" id="top" aria-labelledby="hero-title">
+<div class="cover">
   <header class="top">
     <nav aria-label="主選單">
       <a href="#work">作品</a>
@@ -69,6 +70,7 @@
       <p id="plan-status" role="status"></p>
     </div>
   </div>
+</div>
 </section>
 
 <section id="work" aria-labelledby="work-title">
@@ -96,13 +98,19 @@
     </div>
   </article>
 
-  <section class="closed wrap" aria-labelledby="closed-title">
-    <h3 id="closed-title"><span class="line">沒公開的專案</span></h3>
+  <section class="closed" aria-labelledby="closed-title">
+    <div class="field" aria-hidden="true"><canvas id="field"></canvas></div>
+    <div class="wrap">
+    <div class="closed-head">
+      <h3 id="closed-title"><span class="line">沒公開的專案</span></h3>
+      <p class="note" hidden>動畫只是示意，<wbr>沒有用到<wbr>真實資料。</p>
+    </div>
     <div class="closed-list">
       <article id="rag">
         <h4>混合搜尋</h4>
         <p>關鍵字<wbr>和向量<wbr>一起搜，<wbr>合併後<wbr>重新排序，<wbr>最後才<wbr>交給模型。<wbr>每個租戶的<wbr>資料<wbr>都分開；<wbr>就算<wbr>重排序<wbr>掛了，<wbr>搜尋<wbr>還是能用。</p>
         <p class="tools"><span class="sr">使用技術 </span>TypeScript、PostgreSQL、pgvector、BGE&nbsp;reranker</p>
+        <button type="button" id="ask" hidden>再搜一次</button>
       </article>
       <article id="voice">
         <h4>即時語音通話</h4>
@@ -115,10 +123,12 @@
         <p class="tools"><span class="sr">使用技術 </span>Back4App、Parse、CSV、JSON、GeoPoint</p>
       </article>
     </div>
+    </div>
   </section>
 
   <article class="game-story" id="game">
     <div class="atlas" data-region="all">
+      <canvas id="atlas" aria-hidden="true"></canvas>
       <img src="/assets/img/atlas.webp" width="1412" height="1050" loading="lazy" alt="《廢土回收商》的世界地圖">
       <h3><span class="line">廢土回收商</span></h3>
       <div class="regions" role="group" aria-label="選一個區域" hidden>

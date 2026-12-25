@@ -4,9 +4,10 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, PlaneGeometry, BufferGeometry,
   Float32BufferAttribute, MeshStandardMaterial, MeshBasicMaterial, ShaderMaterial, HemisphereLight,
   DirectionalLight, PointLight, TextureLoader, SRGBColorSpace, ACESFilmicToneMapping, PCFShadowMap,
-  Vector3, Vector2, Raycaster, Plane, Color, DoubleSide, MaxEquation, AddEquation, CustomBlending, OneFactor,
+  Vector3, Vector2, Raycaster, CatmullRomCurve3, FogExp2, Plane, Color, DoubleSide, MaxEquation, AddEquation, CustomBlending, OneFactor,
   OneMinusSrcAlphaFactor, MeshDepthMaterial, RGBADepthPacking, ShadowMaterial, RepeatWrapping,
 } from 'three';
+import { createPace } from './pace.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const IMG = '/assets/img/';
@@ -19,13 +20,16 @@ const PICTURES = {
 const WALL = .52;
 const SPEED = 6.5; // tiles a second
 
-export function createScene({ cover, stage, canvas, rooms: roomEls, still, onStatus, onReady }) {
+export function createScene({ track, cover, stage, canvas, rooms: roomEls, still, onStatus, onReady }) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
+  const pace = createPace(renderer, () => frameUp());
   const scene = new Scene();
-  const camera = new PerspectiveCamera(20, 1, 1, 400);
+  const LENS = 20;
+  const camera = new PerspectiveCamera(LENS, 1, 1, 400);
+  const roomy = matchMedia('(min-width: 1101px) and (min-height: 640px)');
   const narrow = matchMedia('(max-width: 720px)');
   const loader = new TextureLoader();
   const time = { value: 0 };
@@ -79,6 +83,7 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
   moon.shadow.bias = -.0006;
   moon.shadow.normalBias = .03;
   moon.shadow.radius = 3;
+  scene.fog = new FogExp2('#0a0a0a', 0);
   scene.add(sky, moon, moon.target);
   const lamp = new PointLight('#ffe2bd', 9, 6, 1.8);
   const exitLight = new PointLight('#58e897', 16, 9, 1.7);
@@ -275,11 +280,13 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
   const flames = new Mesh(new BufferGeometry(), flameMat);
   flames.frustumCulled = false;
   flames.renderOrder = 3;
+  let flameYaw = 0;
   function drawFires() {
     const pos = [], uv = [], seed = [], index = [];
-    const up = new Vector3(0, 1, 0).applyAxisAngle(new Vector3(1, 0, 0), -.45);
-    const side = new Vector3(Math.cos(view.az), 0, -Math.sin(view.az));
-    up.applyAxisAngle(new Vector3(0, 1, 0), view.az);
+    const yaw = Math.atan2(-facing.x, -facing.z);
+    const up = new Vector3(0, 1, 0).applyAxisAngle(new Vector3(1, 0, 0), -.45 * (1 - flight.down));
+    const side = new Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+    up.applyAxisAngle(new Vector3(0, 1, 0), yaw);
     for (const n of [...fires].sort((a, b) => a - b)) {
       const [x, z] = xy(n), b = pos.length / 3;
       for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
@@ -307,7 +314,7 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
   const body = new PlaneGeometry(SIZE, SIZE);
   body.translate(0, SIZE / 2 - SIZE * 8 / 168, 0);
   const knight = new Mesh(body, new MeshStandardMaterial({
-    map: sprite, alphaTest: .5, roughness: .7, emissive: '#ffffff', emissiveMap: sprite, emissiveIntensity: .3, depthTest: false, transparent: true,
+    map: sprite, alphaTest: .3, roughness: .7, emissive: '#ffffff', emissiveMap: sprite, emissiveIntensity: .3, depthTest: false, transparent: true,
   }));
   knight.customDepthMaterial = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, map: sprite, alphaTest: .5 });
   knight.castShadow = true;
@@ -330,27 +337,93 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
   const view = { az: 0, el: 0, dx: 0, dy: 0, tx: 0, ty: 0 };
   const corner = new Vector3();
   let W = 0, H = 0, dist = 60;
+  const eye = new Vector3(), look = new Vector3(), ahead = new Vector3(), facing = new Vector3(), from = new Vector3(), to = new Vector3();
+  const shift = { x: 0, y: 0 };
+  const mix = (a, b, f) => a + (b - a) * f;
+  const smooth = (a, b, x) => { const f = Math.max(0, Math.min(1, (x - a) / (b - a))); return f * f * (3 - 2 * f); };
+
+  /* Scrolling off the cover flies the camera down into the building, behind R-17 and out of the exit. */
+  const flight = { on: false, p: 0, curve: null, length: 0, route: null, walked: 0, down: 0 };
+  function flyTarget() {
+    if (!flight.on) return 0;
+    return Math.max(0, Math.min(1, -track.getBoundingClientRect().top / (track.offsetHeight - innerHeight)));
+  }
+  function allowFlight() {
+    flight.on = roomy.matches && !still.matches;
+    track.classList.toggle('fly', flight.on);
+  }
+  function takeOff() {
+    flight.route = findEscapePath(start) || [start];
+    const points = flight.route.map(n => { const [x, y] = xy(n); return new Vector3(x + .5 - cols / 2, 0, y + .5 - rows / 2); });
+    const end = points.at(-1);
+    for (const d of [1, 3, 6, 10]) points.push(new Vector3(end.x + d, 0, end.z));
+    const first = points[0];
+    points.unshift(new Vector3(first.x - 7, 0, first.z), new Vector3(first.x - 3, 0, first.z));
+    flight.curve = new CatmullRomCurve3(points, false, 'centripetal');
+    flight.length = flight.curve.getLength();
+    path = flight.route; at = 0; state = 'flying';
+    newPath();
+    routeMat.uniforms.reveal.value = 999;
+    hover(null);
+    fade = 0;
+  }
+  function land() {
+    flight.route = null;
+    reset(); say();
+    if (state === 'ready') go();
+  }
+
   function aim() {
     const az = view.az + view.dx, el = view.el + view.dy;
-    camera.position.set(Math.sin(az) * Math.cos(el) * dist, Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
-    camera.lookAt(0, 0, 0);
+    eye.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+    look.set(0, 0, 0);
+    const e = flight.route ? smooth(.03, .46, flight.p) : 0;
+    flight.down = e;
+    let far = dist, lens = LENS;
+    if (e > 0) {
+      const steps = flight.length;
+      const lead = 7 + flight.walked; // the curve starts seven tiles before the first one
+      flight.curve.getPointAt(Math.min(1, Math.max(0, lead - 5.6) / steps), from);
+      flight.curve.getPointAt(Math.min(1, (lead + 2.6) / steps), to);
+      from.y = 2.5; to.y = .1;
+      ahead.subVectors(from, to);
+      const near = ahead.length();
+      ahead.normalize();
+      eye.lerp(ahead, e).normalize();
+      look.lerp(to, e);
+      lens = mix(LENS, 46, e);
+      // Keep the apparent size changing evenly while the lens widens.
+      far = Math.exp(mix(Math.log(dist * Math.tan(LENS * Math.PI / 360)), Math.log(near * Math.tan(46 * Math.PI / 360)), e)) / Math.tan(lens * Math.PI / 360);
+    }
+    camera.position.copy(eye).multiplyScalar(far).add(look);
+    camera.lookAt(look);
+    camera.fov = lens;
+    camera.near = Math.max(.05, far * .12);
+    if (W) camera.setViewOffset(W, H, shift.x * (1 - e), shift.y * (1 - e), W, H); else camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
+    camera.getWorldDirection(facing);
+    scene.fog.density = e * (day ? .02 : .055);
+    const yaw = Math.atan2(-facing.x, -facing.z);
+    knight.rotation.set(-.5 * (1 - e) - .18 * e, yaw, 0, 'YXZ');
+    knight.scale.setScalar(1 - .36 * e);
+    if (fires.size && Math.abs(yaw - flameYaw) > .03) { flameYaw = yaw; drawFires(); }
   }
   function frameUp() {
     view.az = narrow.matches ? -.2 : -.17;
     view.el = narrow.matches ? 1.04 : .97;
     W = cover.clientWidth; H = canvas.clientHeight;
     const c = canvas.getBoundingClientRect(), s = stage.getBoundingClientRect();
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, narrow.matches ? 2 : 1.75));
+    renderer.setPixelRatio(pace.ratio(narrow.matches ? 2 : 1.75));
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
-    camera.clearViewOffset();
+    const p = flight.p;
+    flight.p = 0;
+    shift.x = shift.y = 0;
     // Move back until the model fits the stage, then slide it onto the stage's centre.
     let box;
     dist = 30;
     for (let i = 0; i < 12; i++) {
       aim();
-      camera.updateProjectionMatrix();
       box = [1e9, 1e9, -1e9, -1e9];
       for (const x of [-cols / 2 - .3, cols / 2 + .3]) for (const z of [-rows / 2 - .3, rows / 2 + .3]) for (const y of [-.5, WALL]) {
         corner.set(x, y, z).project(camera);
@@ -360,10 +433,13 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
       dist *= Math.max((box[2] - box[0]) / s.width, (box[3] - box[1]) / s.height);
     }
     const cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2;
-    camera.setViewOffset(W, H, cx - (s.left - c.left + s.width / 2), cy - (s.top - c.top + s.height / 2), W, H);
-    knight.rotation.set(-.5, view.az, 0, 'YXZ');
-    drawFires();
+    shift.x = cx - (s.left - c.left + s.width / 2);
+    shift.y = cy - (s.top - c.top + s.height / 2);
+    aim();
     placeLabels();
+    flight.p = p;
+    aim();
+    drawFires();
   }
   function placeLabels() {
     for (const r of rects) {
@@ -391,7 +467,7 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
     newPath();
   }
   function go() {
-    if (state === 'blocked') return;
+    if (state === 'blocked' || state === 'flying') return;
     if (state === 'out') reset();
     if (still.matches) { at = path.length - 1; state = 'out'; } else state = 'walking';
     say(); wake();
@@ -409,11 +485,12 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
     if (path && !still.matches) go(); else wake();
   }
   function toggle(n, on = !fires.has(n)) {
-    if (n < 0 || !open[n] || n === start || n === exit || n === here() || fires.has(n) === on) return false;
+    if (state === 'flying' || n < 0 || !open[n] || n === start || n === exit || n === here() || fires.has(n) === on) return false;
     if (on) fires.add(n); else fires.delete(n);
     return true;
   }
   function burn() {
+    if (state === 'flying') return;
     if (state === 'out') reset();
     const ahead = (path || []).slice(Math.floor(at) + 3, -1);
     if (!ahead.length) return;
@@ -426,8 +503,9 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
     const from = kind.length ? kind : ahead;
     if (toggle(from[Math.floor(Math.random() * from.length)], true)) reroute();
   }
-  function clear() { if (fires.size) { fires.clear(); reroute(); } }
+  function clear() { if (fires.size && state !== 'flying') { fires.clear(); reroute(); } }
 
+  let fade = 1;
   function pose() {
     let x, z, dir = 1;
     if (path) {
@@ -437,9 +515,18 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
       x = ax + (bx - ax) * f + .5; z = az + (bz - az) * f + .5;
       dir = state === 'out' ? 0 : bz > az ? 1 : bz < az ? 3 : bx < ax ? 2 : 0;
     } else { [x, z] = xy(where ?? start); x += .5; z += .5; }
-    knight.position.set(x, .03, z + .12);
+    if (state === 'flying') {
+      x += Math.max(0, flight.walked - (path.length - 1));
+      const i = Math.min(Math.floor(at), Math.max(0, path.length - 2));
+      const [ax, az] = xy(path[i]), [bx, bz] = xy(path[Math.min(i + 1, path.length - 1)]);
+      const mx = bx - ax || (path.length < 2 ? 1 : 0), mz = bz - az;
+      const right = mx * -facing.z + mz * facing.x, deep = mx * facing.x + mz * facing.z;
+      dir = Math.abs(deep) > Math.abs(right) * .8 ? (deep > 0 ? 3 : 1) : right > 0 ? 0 : 2;
+    }
+    knight.material.opacity = fade;
+    knight.position.set(x, .03, z + .12 * (1 - flight.down));
     lamp.position.set(x + .2, 1.5, z + .35);
-    const f = state === 'walking' ? [1, 2, 3, 2][Math.floor(at * 1.6) % 4] : 0;
+    const f = state === 'walking' || (state === 'flying' && flight.walked > .05) ? [1, 2, 3, 2][Math.floor((state === 'flying' ? flight.walked : at) * 1.6) % 4] : 0;
     sprite.offset.set(f / 4, .75 - dir / 4);
     const left = path ? path.length - 1 - at : 0;
     routeLights.forEach((l, i) => {
@@ -461,6 +548,7 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
   let day = false, dawn = 1;
   function setDay(on) {
     day = on;
+    scene.fog.color.set(on ? '#edebe6' : '#0a0a0a');
     sky.intensity = on ? 1.5 : .5;
     sky.groundColor.set(on ? '#cfcabf' : '#1a1613');
     moon.intensity = on ? 2.6 : .9;
@@ -500,6 +588,21 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
     last = now;
     if (!still.matches) time.value += dt;
     let busy = false;
+    const goal = flyTarget();
+    if (goal > .012 && !flight.route) takeOff();
+    if (flight.route) {
+      flight.p += (goal - flight.p) * Math.min(1, dt * 6);
+      if (Math.abs(goal - flight.p) < .0004) flight.p = goal; else busy = true;
+      flight.walked = Math.max(0, Math.min(1, (flight.p - .22) / .68)) * (flight.route.length + 2.5);
+      at = Math.min(flight.walked, flight.route.length - 1);
+      if (goal <= .012 && flight.p < .014) { flight.p = 0; land(); }
+      aim();
+      exitLight.intensity = day ? 0 : 16 + 26 * smooth(.6, .95, flight.p);
+      cover.style.setProperty('--fly', flight.p.toFixed(4));
+      cover.classList.toggle('flying', flight.p > .02);
+      renderer.shadowMap.needsUpdate = true;
+    }
+    if (fade < 1) { fade = Math.min(1, fade + dt * 3); busy = true; }
     if (dawn < 1) { dawn = Math.min(1, dawn + dt / 1.5); glowRooms(); busy = true; }
     const reveal = routeMat.uniforms.reveal;
     if (path && reveal.value < path.length + 1) { reveal.value += dt * 34; busy = true; }
@@ -510,7 +613,7 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
       renderer.shadowMap.needsUpdate = true;
       busy = true;
     }
-    if (Math.abs(view.tx - view.dx) + Math.abs(view.ty - view.dy) > .0004) {
+    if (!flight.route && Math.abs(view.tx - view.dx) + Math.abs(view.ty - view.dy) > .0004) {
       view.dx += (view.tx - view.dx) * Math.min(1, dt * 4);
       view.dy += (view.ty - view.dy) * Math.min(1, dt * 4);
       aim();
@@ -520,7 +623,8 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
     routeMat.uniforms.from.value = at;
     pose();
     renderer.render(scene, camera);
-    if (visible && !still.matches && (busy || fires.size || (path && state !== 'out'))) wake();
+    pace.tick(dt);
+    if (visible && !still.matches && (busy || fires.size || (path && state !== 'out' && state !== 'flying') || (state === 'flying' && !day))) wake();
   }
   function wake() {
     if (raf || !W) return;
@@ -548,6 +652,7 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
   let painting = null;
   canvas.addEventListener('click', e => {
     if (painting === 'done') { painting = null; return; }
+    if (flight.route) return;
     const n = tileAt(e), room = roomAt(n);
     if (room) room.el.click(); else if (toggle(n)) reroute();
   });
@@ -560,12 +665,13 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
   });
   cover.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
-    if (!still.matches) {
+    if (!still.matches && !flight.route) {
       view.tx = -(e.clientX / innerWidth - .5) * .16;
       view.ty = -(e.clientY / innerHeight - .5) * .07;
       wake();
     }
     if (e.target !== canvas) return;
+    if (flight.route) { canvas.style.cursor = ''; return; }
     const n = tileAt(e), room = roomAt(n);
     canvas.style.cursor = room ? 'pointer' : n >= 0 ? 'crosshair' : '';
     hover(room?.key ?? null);
@@ -580,10 +686,12 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
   });
 
   /* ---------- Start ---------- */
-  function rebuild() { readPlan(); build(); reset(); setDay(day); frameUp(); say(); wake(); }
+  function rebuild() { flight.route = null; flight.p = 0; allowFlight(); readPlan(); build(); reset(); setDay(day); frameUp(); say(); wake(); }
   if (!still.matches) dawn = 0;
   rebuild();
   narrow.addEventListener('change', rebuild);
+  roomy.addEventListener('change', rebuild);
+  addEventListener('scroll', wake, { passive: true });
   new ResizeObserver(() => { frameUp(); wake(); }).observe(cover);
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
@@ -595,8 +703,8 @@ export function createScene({ cover, stage, canvas, rooms: roomEls, still, onSta
 
   return {
     burn, clear, setDay,
-    again() { reset(); say(); if (state === 'ready') go(); else wake(); },
+    again() { if (state === 'flying') return; reset(); say(); if (state === 'ready') go(); else wake(); },
     snapshot: () => [...fires],
-    restore(list) { fires = new Set(list); reroute(); },
+    restore(list) { fires = new Set(list); if (state === 'flying') drawFires(); else reroute(); },
   };
 }

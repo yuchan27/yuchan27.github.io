@@ -36,7 +36,7 @@ for (const [path, lang] of [['index.html', 'en'], ['zh/index.html', 'zh-Hant']])
   for (const [img] of html.matchAll(/<img\b[^>]*>/g)) assert.match(img, /alt="/);
   for (const [a] of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert.match(a, /noopener/);
 }
-for (const file of ['assets/site.js', 'assets/language.js', 'src/scene.js']) assert.ok(!/getUserMedia|eval\(|new Function\(|innerHTML/.test(read(file)));
+for (const file of ['assets/site.js', 'assets/language.js', 'src/scene.js', 'src/field.js', 'src/atlas.js']) assert.ok(!/getUserMedia|eval\(|new Function\(|innerHTML/.test(read(file)));
 assert.match(read('assets/site.css'), /prefers-reduced-motion/);
 for (const [, image] of read('src/scene.js').matchAll(/'((?:cam|cat|pano)-\w+|foodlens|knight)'/g)) assert.ok(existsSync(resolve(root, `assets/img/${image}.webp`)), `Missing file: ${image}`);
 assert.ok(existsSync(resolve(root, 'assets/scene.js')), 'Run npm run bundle');

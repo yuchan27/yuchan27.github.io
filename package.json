@@ -1,6 +1,6 @@
 {
   "name": "yuchan-portfolio",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": true,
   "description": "Dependency-free GitHub Pages portfolio",
   "scripts": {
@@ -9,7 +9,7 @@
     "test": "npm run check",
     "start": "python3 -m http.server 8080",
     "lines": "node scripts/lines.mjs",
-    "bundle": "esbuild src/scene.js --bundle --minify --format=esm --legal-comments=eof --outfile=assets/scene.js"
+    "bundle": "esbuild src/index.js --bundle --minify --format=esm --legal-comments=eof --outfile=assets/scene.js"
   },
   "engines": {
     "node": ">=22"
