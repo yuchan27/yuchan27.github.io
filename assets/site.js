@@ -32,17 +32,50 @@
   }
   let model = null;
   const cover = $('.cover');
-  import('/assets/scene.js').then(({ createScene }) => {
+  let field = null;
+  let atlas = null;
+  /** Starts a scene when its section comes near, and leaves the plain page alone if it cannot. */
+  function whenNear(el, start) {
+    new IntersectionObserver((entries, watcher) => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      watcher.disconnect();
+      try { start(); } catch (error) { console.warn(error); }
+    }, { rootMargin: '900px' }).observe(el);
+  }
+  const closed = $('.closed');
+  import('/assets/scene.js').then(({ createScene, createField, createAtlas }) => {
     root.classList.add('model-ready');
+    const track = $('.track');
+    const before = track.offsetHeight;
     model = createScene({
-      cover, stage: $('#stage'), canvas: $('#model'), rooms: $$('.room'), still, onStatus: showStatus,
+      track, cover, stage: $('#stage'), canvas: $('#model'), rooms: $$('.room'), still, onStatus: showStatus,
       onReady: () => $('#model').classList.add('ready'),
     });
+    // These two change the page's height, so keep a reader who is already further down in place.
+    closed.classList.add('live');
+    const linked = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (linked) {
+      const jump = () => linked.scrollIntoView({ behavior: 'instant' });
+      jump();
+      if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(jump), { once: true });
+    } else if (scrollY > before) scrollBy({ top: track.offsetHeight - before, behavior: 'instant' });
     $('.plan-controls').hidden = false;
     model.setDay(lightsOn());
     $('#burn').addEventListener('click', model.burn);
     $('#clear').addEventListener('click', model.clear);
     $('#again').addEventListener('click', model.again);
+
+    whenNear(closed, () => {
+      try {
+        field = createField({ canvas: $('#field'), section: closed, articles: $$('.closed-list article'), still });
+      } catch (error) { closed.classList.remove('live'); throw error; }
+      field.setDay(lightsOn());
+      $('.note').hidden = $('#ask').hidden = false;
+      $('#ask').addEventListener('click', field.ask);
+    });
+    whenNear($('.atlas'), () => {
+      atlas = createAtlas({ canvas: $('#atlas'), holder: $('.atlas'), image: $('.atlas img'), still });
+    });
   }).catch(error => {
     // No WebGL or no module: the rooms become a plain list of links.
     console.warn(error);
@@ -60,6 +93,7 @@
     $('meta[name=theme-color]').content = on ? '#edebe6' : '#0a0a0a';
     try { localStorage.setItem('yuchan-lights', on ? 'on' : 'off'); } catch { /* optional */ }
     model?.setDay(on);
+    field?.setDay(on);
   }
   lights.hidden = false;
   lights.addEventListener('click', () => setLights(!lightsOn()));
@@ -76,6 +110,7 @@
     const key = e.target.closest('button')?.dataset.region;
     if (!key) return;
     $('.atlas').dataset.region = key;
+    atlas?.go(key);
     $$('button', regions).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.region === key)));
     if (key !== 'all') $$('.screen img').forEach(img => { img.hidden = img.dataset.region !== key; });
   });
@@ -121,7 +156,7 @@
   }
 
   const form = $('#command');
-  const field = $('#say');
+  const say = $('#say');
   const code = $('#proposal code');
   const answer = $('#proposal p');
   const decide = $('#decide');
@@ -135,8 +170,8 @@
   }
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const text = field.value.trim() || field.placeholder;
-    field.value = text;
+    const text = say.value.trim() || say.placeholder;
+    say.value = text;
     const proposal = propose(text);
     code.hidden = false;
     code.textContent = JSON.stringify(proposal);
@@ -154,7 +189,7 @@
   $('.tries').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    field.value = b.textContent;
+    say.value = b.textContent;
     form.requestSubmit();
   });
   decide.addEventListener('click', e => {
@@ -167,13 +202,13 @@
     } else if (what === 'reject') {
       write(answer, copy.cat.rejected);
       offer();
-      field.focus({ preventScroll: true });
+      say.focus({ preventScroll: true });
     } else if (what === 'undo' && undo) {
       undo();
       undo = null;
       write(answer, copy.cat.undone);
       offer();
-      field.focus({ preventScroll: true });
+      say.focus({ preventScroll: true });
     }
     pending = null;
   });

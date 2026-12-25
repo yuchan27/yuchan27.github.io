@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { en, zh, rooms, links } from '../src/content.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const V = '4.1.0';
+const V = '5.0.0';
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Text with line-break marks, as HTML. */
 const t = s => esc(s).replace(/~/g, '&nbsp;').replace(/\|/g, '<wbr>')
@@ -51,7 +51,8 @@ function page(c) {
 <body>
 <a class="skip" href="#main">${c.skip}</a>
 <main id="main">
-<section class="cover" id="top" aria-labelledby="hero-title">
+<section class="track" id="top" aria-labelledby="hero-title">
+<div class="cover">
   <header class="top">
     <nav aria-label="${c.navLabel}">
       <a href="#work">${c.nav.work}</a>
@@ -85,6 +86,7 @@ function page(c) {
       <p id="plan-status" role="status"></p>
     </div>
   </div>
+</div>
 </section>
 
 <section id="work" aria-labelledby="work-title">
@@ -110,19 +112,27 @@ function page(c) {
     </div>
   </article>
 
-  <section class="closed wrap" aria-labelledby="closed-title">
-    <h3 id="closed-title">${lines(c.closed.h)}</h3>
+  <section class="closed" aria-labelledby="closed-title">
+    <div class="field" aria-hidden="true"><canvas id="field"></canvas></div>
+    <div class="wrap">
+    <div class="closed-head">
+      <h3 id="closed-title">${lines(c.closed.h)}</h3>
+      <p class="note" hidden>${t(c.closed.note)}</p>
+    </div>
     <div class="closed-list">
       ${c.closed.items.map(([id, h, p, tl]) => `<article id="${id}">
         <h4>${t(h)}</h4>
         <p>${t(p)}</p>
-        ${tools(tl)}
+        ${tools(tl)}${id === 'rag' ? `
+        <button type="button" id="ask" hidden>${c.closed.ask}</button>` : ''}
       </article>`).join('\n      ')}
+    </div>
     </div>
   </section>
 
   <article class="game-story" id="game">
     <div class="atlas" data-region="all">
+      <canvas id="atlas" aria-hidden="true"></canvas>
       <img src="/assets/img/atlas.webp" width="1412" height="1050" loading="lazy" alt="${plain(c.game.mapAlt)}">
       <h3>${lines(c.game.h)}</h3>
       <div class="regions" role="group" aria-label="${plain(c.game.pick)}" hidden>
