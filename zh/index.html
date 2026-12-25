@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>yuchan｜後端開發 Yu-Cheng Chien</title>
-<meta name="description" content="Yu-Cheng Chien（yuchan），高雄科技大學資工系四年級，主要做後端：語言模型的混合檢索、即時語音通話與健康資料整理。">
-<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Yu-Cheng Chien（yuchan），高雄科技大學資工系四年級，專注後端：混合檢索、即時語音與健康資料。">
+<meta name="theme-color" content="#0a0a0a">
 <meta property="og:title" content="yuchan｜後端開發 Yu-Cheng Chien">
-<meta property="og:description" content="Yu-Cheng Chien（yuchan），高雄科技大學資工系四年級，主要做後端：語言模型的混合檢索、即時語音通話與健康資料整理。">
+<meta property="og:description" content="Yu-Cheng Chien（yuchan），高雄科技大學資工系四年級，專注後端：混合檢索、即時語音與健康資料。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yuchan27.github.io/zh/">
 <meta property="og:image" content="https://yuchan27.github.io/assets/img/share-zh.png">
@@ -17,226 +17,225 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://yuchan27.github.io/zh/">
 <link rel="alternate" hreflang="x-default" href="https://yuchan27.github.io/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/chiron-goround-tc.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=3.0.0">
-<script src="/assets/language.js?v=3.0.0"></script>
-<script defer src="/assets/site.js?v=3.0.0"></script>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/chiron-sung.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=4.0.0">
+<noscript><style>.stage{display:none}.rooms{position:static;display:flex;flex-wrap:wrap;gap:6px 32px;padding:32vw var(--edge) 60px}.room{position:static;visibility:visible}</style></noscript>
+<script src="/assets/language.js?v=4.0.0"></script>
+<script defer src="/assets/site.js?v=4.0.0"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
-<header class="top wrap" id="top">
-  <a class="name" href="#top" aria-label="yuchan，回到頁首">yuchan</a>
-  <nav aria-label="主選單">
-    <a href="#work">作品</a>
-    <a href="#about">關於</a>
-    <a href="#contact">聯絡</a>
-  </nav>
-  <div class="switches">
-    <button id="lights" type="button" hidden><i aria-hidden="true"></i><span>關燈</span></button>
-    <div class="langs" role="group" aria-label="語言">
-      <a href="/?lang=en" data-language="en" hreflang="en" lang="en">EN</a>
-      <a href="/zh/?lang=zh" data-language="zh" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">中文</a>
-    </div>
-  </div>
-</header>
-
 <main id="main">
-<section class="hero wrap" aria-labelledby="hero-title">
-  <h1 id="hero-title"><span class="wide"><span class="line">我寫後端，</span> <span class="line">讓資料走到該去的地方。</span></span><span class="narrow"><span class="line">我寫後端，</span> <span class="line">讓資料走到</span> <span class="line">該去的地方。</span></span></h1>
-  <p class="intro">我是&nbsp;<span class="nb">Yu-Cheng</span>&nbsp;Chien，<wbr>網路上叫&nbsp;yuchan，<wbr>高雄科技大學<wbr>資工系四年級。<wbr>我做語言模型<wbr>背後的檢索、<wbr>能跟模型<wbr>對話的<wbr>電話，<wbr>也把零散的<wbr>健康資料<wbr>整理到<wbr>能用。</p>
-</section>
-
-<section class="plan-section wrap" aria-label="我的作品平面圖">
-  <div class="plan" id="plan">
-    <canvas id="floor" aria-hidden="true"></canvas>
-    <a class="room" href="#rag" data-room="rag" style="--wide:1/1/4/9;--tall:1/1/4/7"><span>混合檢索</span></a>
-    <a class="room" href="#voice" data-room="voice" style="--wide:1/9/4/18;--tall:1/7/4/13"><span>語音通話</span></a>
-    <a class="room" href="#health" data-room="health" style="--wide:1/18/4/33;--tall:5/2/8/7"><span>健康資料</span></a>
-    <a class="room" href="#fire" data-room="fire" style="--wide:5/2/8/13;--tall:5/8/8/13"><span>火災偵測</span><img src="/assets/img/room-fire.webp" alt="" width="200" height="200"></a>
-    <a class="room" href="#game" data-room="game" style="--wide:5/14/8/21;--tall:9/2/12/7"><span>像素遊戲</span><img src="/assets/img/room-game.webp" alt="" width="200" height="200"></a>
-    <a class="room" href="#cat" data-room="cat" style="--wide:5/22/8/32;--tall:9/8/12/13"><span>貓咪實驗室</span><img src="/assets/img/room-cat.webp" alt="" width="200" height="200"></a>
-    <a class="room" href="#food" data-room="food" style="--wide:9/1/12/12;--tall:13/2/16/8"><span>食伴 AI</span><img src="/assets/img/room-food.webp" alt="" width="200" height="200"></a>
-    <a class="room" href="#about" data-room="about" style="--wide:9/12/12/20;--tall:13/9/16/13"><span>關於我</span></a>
-    <a class="room" href="#contact" data-room="contact" style="--wide:9/20/12/33;--tall:17/1/19/13"><span>聯絡</span></a>
-    <span class="exit" aria-hidden="true">出口</span>
-    <div class="knight" id="knight" aria-hidden="true"></div>
-  </div>
-  <div class="plan-foot">
-    <p class="help">在走廊上<wbr>點一下<wbr>就會起火，<wbr><span class="nb">R-17</span>&nbsp;會自己<wbr>找別條路<wbr>出去。<wbr>房間裡放的是<wbr>我的作品，<wbr>點了<wbr>就能<wbr>過去看。</p>
-    <div class="plan-controls" hidden>
-      <p id="plan-status" role="status"></p>
-      <div class="buttons">
-        <button type="button" class="btn fire" id="burn">放一把火</button>
-        <button type="button" class="btn" id="clear">全部滅火</button>
-        <button type="button" class="btn" id="again">再走一次</button>
+<section class="cover" id="top" aria-labelledby="hero-title">
+  <header class="top">
+    <nav aria-label="主選單">
+      <a href="#work">作品</a>
+      <a href="#about">關於</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+    <div class="switches">
+      <button id="lights" type="button" hidden>開燈</button>
+      <div class="langs" role="group" aria-label="語言">
+        <a href="/?lang=en" data-language="en" hreflang="en" lang="en">EN</a>
+        <a href="/zh/?lang=zh" data-language="zh" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">中文</a>
       </div>
     </div>
+  </header>
+  <p class="masthead" aria-hidden="true">yuchan</p>
+  <canvas id="model" aria-hidden="true"></canvas>
+  <div class="stage" id="stage"></div>
+  <nav class="rooms" aria-label="我的作品，一棟建築模型">
+    <a class="room" href="#rag" data-room="rag" data-wide="1/1/4/9" data-tall="1/1/4/7">混合檢索</a>
+    <a class="room" href="#voice" data-room="voice" data-wide="1/9/4/18" data-tall="1/7/4/13">即時語音</a>
+    <a class="room" href="#health" data-room="health" data-wide="1/18/4/33" data-tall="5/2/8/7">健康資料</a>
+    <a class="room" href="#fire" data-room="fire" data-wide="5/2/8/13" data-tall="5/8/8/13">火災偵測</a>
+    <a class="room" href="#game" data-room="game" data-wide="5/14/8/21" data-tall="9/2/12/7">像素遊戲</a>
+    <a class="room" href="#cat" data-room="cat" data-wide="5/22/8/32" data-tall="9/8/12/13">貓咪實驗室</a>
+    <a class="room" href="#food" data-room="food" data-wide="9/1/12/12" data-tall="13/2/16/8">食伴 AI</a>
+    <a class="room" href="#about" data-room="about" data-wide="9/12/12/20" data-tall="13/9/16/13">關於</a>
+    <a class="room" href="#contact" data-room="contact" data-wide="9/20/12/33" data-tall="17/1/19/13">聯絡</a>
+  </nav>
+  <div class="cover-lines">
+    <h1 id="hero-title"><span class="line">我寫後端，</span> <span class="line">把資料送到</span> <span class="line">對的地方。</span></h1>
+    <p class="intro">我是&nbsp;<span class="nb">Yu-Cheng</span>&nbsp;Chien，<wbr>可以叫我&nbsp;yuchan。<wbr>高雄科技大學<wbr>資工系四年級，<wbr>專注後端：<wbr>檢索、<wbr>即時語音<wbr>與健康資料。</p>
+    <div class="plan-controls" hidden>
+      <p class="help">點走廊放火，<wbr><span class="nb">R-17</span>&nbsp;會改道。<wbr>點房間<wbr>看作品。</p>
+      <div class="buttons">
+        <button type="button" id="burn">點火</button>
+        <button type="button" id="clear">滅火</button>
+        <button type="button" id="again">重來</button>
+      </div>
+      <p id="plan-status" role="status"></p>
+    </div>
   </div>
 </section>
 
-<section class="work wrap" id="work" aria-labelledby="work-title">
-  <h2 id="work-title">房間裡有什麼</h2>
+<section id="work" aria-labelledby="work-title">
+  <h2 class="opener wrap" id="work-title">作品</h2>
 
-  <article class="project fire-project" id="fire">
-    <div class="copy">
-      <h3><span class="line">火災偵測與</span> <span class="line">疏散指引</span></h3>
-      <p>四支攝影機<wbr>看著<wbr>校園裡<wbr>同一層<wbr>地下室。<wbr>YOLO&nbsp;模型<wbr>負責<wbr>找火焰<wbr>和煙，<wbr>規則引擎<wbr>再把畫面<wbr>和溫度<wbr>放在一起<wbr>判斷，<wbr>最後用<wbr>廣度優先<wbr>搜尋<wbr>挑出<wbr>還能走的路。</p>
-<p>這一頁<wbr>最上面的<wbr>平面圖，<wbr>用的就是<wbr>同一種<wbr>搜尋。</p>
-<p>這是<wbr>研究原型，<wbr>不是<wbr>經過認證的<wbr>警報器。</p>
-      <p class="tools"><span class="sr">使用技術 </span>Python、FastAPI、YOLO11、OpenCV、<span class="nb">scikit-fuzzy</span></p>
-      <a class="link" href="https://github.com/yuchan27/Vision-Communication-Routing-based-on-Sensor-Fusion" target="_blank" rel="noopener noreferrer">看原始碼</a>
-    </div>
+  <article class="fire-story" id="fire">
     <figure class="compare-figure">
       <div class="compare" id="compare">
-        <img src="/assets/img/hall-model.webp" width="1120" height="840" loading="lazy" alt="模型">
-        <img class="before" src="/assets/img/hall-camera.webp" width="1120" height="840" loading="lazy" alt="攝影機">
+        <img src="/assets/img/hall-model.webp" width="1195" height="747" loading="lazy" alt="模型">
+        <img class="before" src="/assets/img/hall-camera.webp" width="1195" height="747" loading="lazy" alt="攝影機">
         <span class="tag left" aria-hidden="true">攝影機</span>
         <span class="tag right" aria-hidden="true">模型</span>
         <input type="range" min="0" max="100" value="50" aria-label="比較攝影機畫面與模型標記的結果">
         <i class="grip" aria-hidden="true"></i>
       </div>
-      <figcaption>左右拖曳<wbr>可以對照。<wbr>這是模擬的<wbr>測試畫面，<wbr>不是真的火場。</figcaption>
+      <figcaption>左右拖曳對照。<wbr>模擬畫面，<wbr>非真實火場。</figcaption>
     </figure>
+    <h3><span class="line">火災偵測</span> <span class="line">疏散導引</span></h3>
+    <div class="copy">
+      <p>四支攝影機<wbr>監看<wbr>校園地下室。<wbr>YOLO&nbsp;偵測<wbr>火焰與煙霧，<wbr>規則引擎<wbr>結合溫度<wbr>判斷風險，<wbr>再用&nbsp;BFS&nbsp;找出<wbr>安全路線。</p>
+<p>封面的&nbsp;<span class="nb">R-17</span> 也用&nbsp;BFS&nbsp;找路。</p>
+<p>研究原型，<wbr>非認證警報器。</p>
+      <p class="tools"><span class="sr">使用技術 </span>Python、FastAPI、YOLO11、OpenCV、<span class="nb">scikit-fuzzy</span></p>
+      <a class="link" href="https://github.com/yuchan27/Vision-Communication-Routing-based-on-Sensor-Fusion" target="_blank" rel="noopener noreferrer">原始碼</a>
+    </div>
   </article>
 
-  <section class="closed" aria-labelledby="closed-title">
-    <h3 id="closed-title"><span class="line">不能公開原始碼，</span> <span class="line">但可以說說做法</span></h3>
+  <section class="closed wrap" aria-labelledby="closed-title">
+    <h3 id="closed-title"><span class="line">未公開專案</span></h3>
     <div class="closed-list">
       <article id="rag">
-        <h4>給語言模型用的<wbr>混合檢索</h4>
-        <p>關鍵字<wbr>搜尋<wbr>和向量<wbr>搜尋<wbr>會漏掉的<wbr>東西<wbr>不一樣，<wbr>所以我<wbr>兩種都跑，<wbr>合併之後<wbr>重新排序，<wbr>再交給<wbr>模型讀。<wbr>每個租戶的<wbr>資料<wbr>各自<wbr>分開；<wbr>重排序<wbr>服務<wbr>掛掉的時候，<wbr>搜尋<wbr>還是會<wbr>有結果。</p>
+        <h4>混合檢索</h4>
+        <p>關鍵字<wbr>與向量搜尋<wbr>並行，<wbr>合併後<wbr>重新排序，<wbr>再交給模型。<wbr>各租戶<wbr>資料隔離；<wbr>重排序<wbr>失效時，<wbr>搜尋<wbr>照常運作。</p>
         <p class="tools"><span class="sr">使用技術 </span>TypeScript、PostgreSQL、pgvector、BGE&nbsp;reranker</p>
       </article>
       <article id="voice">
-        <h4>電話另一端<wbr>是模型</h4>
-        <p>Twilio&nbsp;把<wbr>通話聲音<wbr>用&nbsp;WebSocket 送到<wbr>Node.js&nbsp;伺服器，<wbr>伺服器<wbr>轉給<wbr>即時語音<wbr>模型，<wbr>再把回應<wbr>送回<wbr>通話裡。<wbr>大部分的<wbr>功夫<wbr>花在<wbr>對話狀態、<wbr>斷線處理<wbr>和延遲。</p>
+        <h4>即時語音通話</h4>
+        <p>Twilio&nbsp;經&nbsp;WebSocket 把<wbr>通話音訊<wbr>傳到&nbsp;Node.js，<wbr>串接<wbr>即時語音模型，<wbr>雙向對話。<wbr>重點是<wbr>對話狀態、<wbr>斷線處理<wbr>與延遲。</p>
         <p class="tools"><span class="sr">使用技術 </span>Node.js、WebSocket、Twilio、Realtime&nbsp;API</p>
       </article>
       <article id="health">
-        <h4>整理台灣的<wbr>健康服務據點</h4>
-        <p>據點資料<wbr>來自<wbr>很多地方，<wbr>彼此<wbr>常常<wbr>對不上。<wbr>我負責<wbr>合併、<wbr>去除重複、<wbr>統一地址<wbr>和電話<wbr>格式，<wbr>再對齊座標<wbr>供系統<wbr>匯入。<wbr>缺少座標的<wbr>會另外<wbr>標記<wbr>出來，<wbr>不會<wbr>用猜的<wbr>補上。</p>
+        <h4>健康資料整理</h4>
+        <p>整合台灣<wbr>各來源的<wbr>健康服務據點：<wbr>去重、<wbr>統一地址<wbr>與電話格式、<wbr>對齊座標。<wbr>座標缺漏<wbr>只標記，<wbr>不猜測。</p>
         <p class="tools"><span class="sr">使用技術 </span>Back4App、Parse、CSV、JSON、GeoPoint</p>
       </article>
     </div>
   </section>
 
-  <article class="project game-project" id="game">
-    <div class="screen">
-      <img src="/assets/img/game-highway.webp" width="1280" height="720" loading="lazy" data-region="highway" alt="《廢土回收商》遊戲畫面：廢鐵公路">
-      <img src="/assets/img/game-marsh.webp" width="1280" height="720" loading="lazy" data-region="marsh" alt="《廢土回收商》遊戲畫面：毒沼" hidden>
-      <img src="/assets/img/game-crystal.webp" width="1280" height="720" loading="lazy" data-region="crystal" alt="《廢土回收商》遊戲畫面：紫晶裂隙" hidden>
-      <img src="/assets/img/game-factory.webp" width="1280" height="720" loading="lazy" data-region="factory" alt="《廢土回收商》遊戲畫面：舊工廠" hidden>
-      <img src="/assets/img/game-city.webp" width="1280" height="720" loading="lazy" data-region="city" alt="《廢土回收商》遊戲畫面：都心" hidden>
-      <img src="/assets/img/game-vault.webp" width="1280" height="720" loading="lazy" data-region="vault" alt="《廢土回收商》遊戲畫面：地下設施" hidden>
-    </div>
-    <div class="regions" role="group" aria-label="選一個區域" hidden>
-      <button type="button" data-region="highway" aria-pressed="true">廢鐵公路</button>
-      <button type="button" data-region="marsh" aria-pressed="false">毒沼</button>
-      <button type="button" data-region="crystal" aria-pressed="false">紫晶裂隙</button>
-      <button type="button" data-region="factory" aria-pressed="false">舊工廠</button>
-      <button type="button" data-region="city" aria-pressed="false">都心</button>
-      <button type="button" data-region="vault" aria-pressed="false">地下設施</button>
-    </div>
-    <div class="copy">
+  <article class="game-story" id="game">
+    <div class="atlas" data-region="all">
+      <img src="/assets/img/atlas.webp" width="1412" height="1050" loading="lazy" alt="《廢土回收商》的世界地圖">
       <h3><span class="line">廢土回收商</span></h3>
-      <div>
-      <p>用&nbsp;Godot&nbsp;做的<wbr>單機像素遊戲。<wbr>主角就是<wbr>平面圖上的<wbr>騎士&nbsp;<span class="nb">R-17</span>。<wbr>他從村莊<wbr>出發，<wbr>走過<wbr>六個區域，<wbr>戰鬥、<wbr>回收物資，<wbr>查出當年<wbr>為什麼<wbr>停水。</p>
-<p>撿到的東西<wbr>要活著<wbr>帶回村莊<wbr>才算數。<wbr>目前還在開發中。</p>
-      <p class="tools"><span class="sr">使用技術 </span>Godot&nbsp;4.6、GDScript</p>
-      <a class="link" href="https://github.com/yuchan27/Game" target="_blank" rel="noopener noreferrer">看原始碼</a>
+      <div class="regions" role="group" aria-label="選擇區域" hidden>
+        <button type="button" data-region="all" aria-pressed="true">整張地圖</button>
+        <button type="button" data-region="highway" aria-pressed="false">廢鐵公路</button>
+        <button type="button" data-region="marsh" aria-pressed="false">毒沼</button>
+        <button type="button" data-region="crystal" aria-pressed="false">紫晶裂隙</button>
+        <button type="button" data-region="factory" aria-pressed="false">舊工廠</button>
+        <button type="button" data-region="city" aria-pressed="false">都心</button>
+        <button type="button" data-region="vault" aria-pressed="false">地下設施</button>
+      </div>
+    </div>
+    <div class="wrap game-row">
+      <div class="screen">
+        <img src="/assets/img/game-highway.webp" width="1280" height="376" loading="lazy" data-region="highway" alt="《廢土回收商》遊戲畫面：廢鐵公路">
+        <img src="/assets/img/game-marsh.webp" width="1280" height="376" loading="lazy" data-region="marsh" alt="《廢土回收商》遊戲畫面：毒沼" hidden>
+        <img src="/assets/img/game-crystal.webp" width="1280" height="376" loading="lazy" data-region="crystal" alt="《廢土回收商》遊戲畫面：紫晶裂隙" hidden>
+        <img src="/assets/img/game-factory.webp" width="1280" height="376" loading="lazy" data-region="factory" alt="《廢土回收商》遊戲畫面：舊工廠" hidden>
+        <img src="/assets/img/game-city.webp" width="1280" height="376" loading="lazy" data-region="city" alt="《廢土回收商》遊戲畫面：都心" hidden>
+        <img src="/assets/img/game-vault.webp" width="1280" height="376" loading="lazy" data-region="vault" alt="《廢土回收商》遊戲畫面：地下設施" hidden>
+      </div>
+      <div class="copy">
+        <p>以&nbsp;Godot&nbsp;開發的<wbr>單機像素遊戲。<wbr>玩家是騎士&nbsp;<span class="nb">R-17</span>，<wbr>穿越六個區域，<wbr>戰鬥、<wbr>回收物資，<wbr>追查<wbr>停水的真相。</p>
+<p>物資<wbr>活著帶回村莊<wbr>才算數。<wbr>開發中。</p>
+        <p class="tools"><span class="sr">使用技術 </span>Godot&nbsp;4.6、GDScript</p>
+        <a class="link" href="https://github.com/yuchan27/Game" target="_blank" rel="noopener noreferrer">原始碼</a>
       </div>
     </div>
   </article>
 
-  <article class="project cat-project" id="cat">
+  <article class="cat-story wrap" id="cat">
+    <h3><span class="line">Cat Future Lab</span></h3>
     <div class="copy">
-      <h3><span class="line">Cat Future Lab</span></h3>
-      <p>用打字<wbr>就能操作的<wbr>網站。<wbr>模型只能<wbr>從固定<wbr>清單裡<wbr>提出動作，<wbr>程式<wbr>檢查過後，<wbr>由你決定<wbr>接受、<wbr>拒絕<wbr>或是復原。</p>
-<p>你可以直接<wbr>在這一頁試試看。<wbr>這裡用幾條<wbr>簡單的規則<wbr>代替模型。</p>
+      <p>用一句話<wbr>操作網站。<wbr>模型只能從<wbr>固定清單<wbr>提出動作，<wbr>程式檢查後，<wbr>由你接受、<wbr>拒絕<wbr>或復原。</p>
+<p>在這裡試試。<wbr>本頁以<wbr>簡單規則<wbr>代替模型。</p>
       <p class="tools"><span class="sr">使用技術 </span>JavaScript、Node.js、Three.js</p>
-      <a class="link" href="https://github.com/yuchan27/Anime_Cat" target="_blank" rel="noopener noreferrer">看原始碼</a>
+      <a class="link" href="https://github.com/yuchan27/Anime_Cat" target="_blank" rel="noopener noreferrer">原始碼</a>
     </div>
     <form class="command" id="command" autocomplete="off" hidden>
-      <label for="say">叫這個網頁做點事</label>
+      <label for="say">輸入指令</label>
       <div class="say">
-        <input id="say" type="text" maxlength="80" placeholder="把燈關掉" enterkeyhint="send">
-        <button class="btn solid" type="submit">提出</button>
+        <input id="say" type="text" maxlength="80" placeholder="把燈打開" enterkeyhint="send">
+        <button type="submit">送出</button>
       </div>
-      <div class="tries" role="group" aria-label="範例">
-        <button type="button">把燈關掉</button>
-        <button type="button">放一把火</button>
-        <button type="button">字大一點</button>
-        <button type="button">帶我去看遊戲</button>
-      </div>
-      <div class="proposal" id="proposal" role="status">
-        <code hidden></code>
-        <p>你按下接受之前，<wbr>什麼都不會變。</p>
-      </div>
-      <div class="buttons" id="decide" hidden>
-        <button type="button" class="btn solid" data-do="accept">接受</button>
-        <button type="button" class="btn" data-do="reject">拒絕</button>
-        <button type="button" class="btn" data-do="undo">復原</button>
+      <div class="answer">
+        <div class="tries" role="group" aria-label="範例">
+          <button type="button">把燈打開</button>
+          <button type="button">點火</button>
+          <button type="button">放大文字</button>
+          <button type="button">看遊戲</button>
+        </div>
+        <div>
+          <div class="proposal" id="proposal" role="status">
+            <code hidden></code>
+            <p>接受後才會執行。</p>
+          </div>
+          <div class="buttons" id="decide" hidden>
+            <button type="button" data-do="accept">接受</button>
+            <button type="button" data-do="reject">拒絕</button>
+            <button type="button" data-do="undo">復原</button>
+          </div>
+        </div>
       </div>
     </form>
   </article>
 
-  <article class="project food-project" id="food">
-    <img src="/assets/img/foodlens.webp" width="480" height="480" loading="lazy" alt="食伴 AI 的圖示：一個微笑的盤子，同時也是放大鏡">
-    <div class="copy">
+  <div class="back-pages wrap">
+    <article id="food">
       <h3><span class="line">食伴 AI</span></h3>
-      <p>拍下餐點<wbr>或食品標示，<wbr>Android&nbsp;App&nbsp;會整理成<wbr>可以修改的<wbr>飲食紀錄。<wbr>訪客每天<wbr>可以分析<wbr>五次，<wbr>資料<wbr>只留在<wbr>手機裡；<wbr>登入之後<wbr>會同步到<wbr>雲端，<wbr>每天<wbr>五十次。<wbr>次數由<wbr>伺服器<wbr>把關。</p>
-      <p class="tools"><span class="sr">使用技術 </span>Flutter、Firebase、Vercel、Gemini</p>
-      <a class="link" href="https://github.com/yuchan27/Ingredient-AI" target="_blank" rel="noopener noreferrer">看原始碼</a>
-    </div>
-  </article>
-
-  <section class="more" aria-labelledby="more-title">
-    <h3 id="more-title">GitHub 上還有</h3>
-    <ul>
-      <li><a class="link" href="https://github.com/yuchan27/smart-diet-ledger" target="_blank" rel="noopener noreferrer">Smart Diet Ledger</a><p>把一餐的花費<wbr>和營養<wbr>記在一起。<wbr>用&nbsp;Flutter&nbsp;和&nbsp;SQLite。</p></li>
-      <li><a class="link" href="https://github.com/yuchan27/Student_Shopping" target="_blank" rel="noopener noreferrer">Student Shopping</a><p>用&nbsp;Django&nbsp;做的<wbr>小型購物網站，<wbr>支援語意搜尋商品。</p></li>
-    </ul>
-  </section>
+      <div class="copy">
+        <p>拍下餐點<wbr>或食品標示，<wbr>產生可編輯的<wbr>飲食紀錄。<wbr>訪客每天<wbr>可分析&nbsp;5&nbsp;次，<wbr>資料<wbr>只存在手機；<wbr>登入後&nbsp;50&nbsp;次，<wbr>雲端同步。</p>
+        <p class="tools"><span class="sr">使用技術 </span>Flutter、Firebase、Vercel、Gemini</p>
+        <a class="link" href="https://github.com/yuchan27/Ingredient-AI" target="_blank" rel="noopener noreferrer">原始碼</a>
+      </div>
+    </article>
+    <section class="more" aria-labelledby="more-title">
+      <h3 id="more-title">其他專案</h3>
+      <ul>
+        <li><a class="link" href="https://github.com/yuchan27/smart-diet-ledger" target="_blank" rel="noopener noreferrer">Smart Diet Ledger</a><p>記錄每餐<wbr>花費與營養。<wbr>Flutter、SQLite。</p></li>
+        <li><a class="link" href="https://github.com/yuchan27/Student_Shopping" target="_blank" rel="noopener noreferrer">Student Shopping</a><p>Django&nbsp;購物網站，<wbr>支援語意搜尋。</p></li>
+      </ul>
+    </section>
+  </div>
 </section>
 
 <section class="about wrap" id="about" aria-labelledby="about-title">
-  <h2 id="about-title">關於我</h2>
+  <h2 id="about-title">關於</h2>
+  <p class="lead">我在意<wbr>系統怎麼運作：<wbr>資料<wbr>從哪裡來，<wbr>服務<wbr>如何串接，<wbr>出錯時<wbr>怎麼處理。</p>
   <div class="about-copy">
-    <p>我就讀國立<wbr>高雄科技大學<wbr>資訊工程系，<wbr>現在四年級。</p>
-<p>比起畫面，<wbr>我更常待在後端：<wbr>資料從哪裡來、<wbr>服務之間<wbr>怎麼溝通、<wbr>其中一個壞掉時<wbr>該怎麼辦。<wbr>模型是其中<wbr>的一部分。</p>
-<p>最近在讀<wbr>機器學習<wbr>和深度學習，<wbr>也在研究<wbr>怎麼判斷<wbr>搜尋結果<wbr>到底好不好。<wbr>其他時間<wbr>就留給&nbsp;<span class="nb">R-17</span>&nbsp;和<wbr>他的廢土。</p>
-    <dl>
-      <div><dt>平常使用</dt><dd>TypeScript、Node.js、Python、PostgreSQL</dd></div>
-      <div><dt>檢索與模型</dt><dd>pgvector、Embedding、BGE&nbsp;reranker、Gemini、YOLO</dd></div>
-      <div><dt>資料與服務</dt><dd>Back4App、Firebase、Twilio、Vercel</dd></div>
-      <div><dt>正在學</dt><dd>機器學習、深度學習、檢索評估</dd></div>
-    </dl>
+    <p>國立<wbr>高雄科技大學<wbr>資訊工程系，<wbr>四年級。</p>
+    <p>正在學<wbr>機器學習、<wbr>深度學習<wbr>與檢索評估，<wbr>也在開發<wbr>自己的遊戲。</p>
   </div>
+  <dl>
+    <div><dt>主要技術</dt><dd>TypeScript、Node.js、Python、PostgreSQL</dd></div>
+    <div><dt>檢索與模型</dt><dd>pgvector、Embedding、BGE&nbsp;reranker、Gemini、YOLO</dd></div>
+    <div><dt>資料與服務</dt><dd>Back4App、Firebase、Twilio、Vercel</dd></div>
+  </dl>
 </section>
 </main>
 
-<footer id="contact" class="exit-sign" aria-labelledby="contact-title">
-  <div class="wrap exit-grid">
-    <div class="exit-copy">
-      <h2 id="contact-title">你找到出口了</h2>
-      <p>如果你<wbr>也在做<wbr>後端、<wbr>檢索<wbr>或語音<wbr>相關的<wbr>東西，<wbr>歡迎<wbr>寫信給我。</p>
-      <a class="email" href="mailto:wuwu6249@gmail.com">wuwu6249<wbr>@gmail.com</a>
-      <div class="exit-links">
-        <button type="button" id="copy-email" hidden>複製信箱</button>
-        <a href="https://github.com/yuchan27" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/yu-cheng-chien-a42472384/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
+<footer id="contact" class="exit" aria-labelledby="contact-title">
+  <div class="door" aria-hidden="true"><i></i></div>
+  <div class="wrap">
+    <h2 id="contact-title">出口</h2>
+    <p>聊後端、<wbr>檢索或語音，<wbr>歡迎來信。</p>
+    <a class="email" href="mailto:wuwu6249@gmail.com">wuwu6249<wbr>@gmail.com</a>
+    <div class="exit-links">
+      <button type="button" id="copy-email" hidden>複製信箱</button>
+      <a href="https://github.com/yuchan27" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/yu-cheng-chien-a42472384/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
-    <div class="door" aria-hidden="true"><i></i></div>
-  </div>
-  <div class="colophon">
-    <div class="wrap">
-      <p>騎士、截圖<wbr>和攝影機<wbr>畫面，<wbr>都來自<wbr>我自己的<wbr>專案。</p>
-      <a href="#top">回到頁首</a>
+    <div class="colophon">
+      <p>騎士、截圖<wbr>與攝影機<wbr>畫面<wbr>皆出自<wbr>我的專案。</p>
+      <a href="#top">回頁首</a>
     </div>
   </div>
 </footer>
-<script type="application/json" id="copy">{"lights":["關燈","開燈"],"plan":{"label":"我的作品平面圖","exit":"出口","help":"在走廊上|點一下|就會起火，|R-17~會自己|找別條路|出去。|房間裡放的是|我的作品，|點了|就能|過去看。","burn":"放一把火","clear":"全部滅火","again":"再走一次","ready":"離出口~{n}~步。","walking":"正在往出口走，|還有~{n}~步。","out":"R-17~平安離開了。","blocked":"每條路|都被火擋住了，|先滅掉一處吧。"},"cat":{"h":["Cat Future Lab"],"p":["用打字|就能操作的|網站。|模型只能|從固定|清單裡|提出動作，|程式|檢查過後，|由你決定|接受、|拒絕|或是復原。","你可以直接|在這一頁試試看。|這裡用幾條|簡單的規則|代替模型。"],"tools":"JavaScript、Node.js、Three.js","label":"叫這個網頁做點事","placeholder":"把燈關掉","send":"提出","tries":["把燈關掉","放一把火","字大一點","帶我去看遊戲"],"triesLabel":"範例","idle":"你按下接受之前，|什麼都不會變。","accept":"接受","reject":"拒絕","undo":"復原","say":{"lights_off":"要把燈關掉嗎？","lights_on":"要把燈打開嗎？","fire":"要在平面圖上放一把火嗎？","clear":"要把火全部滅掉嗎？","bigger":"要把字放大嗎？","smaller":"要把字調回原本大小嗎？","go":"要前往「{t}」嗎？"},"done":"完成。","rejected":"已拒絕，什麼都沒變。","undone":"已復原。","unknown":"這個動作|不在允許的清單裡，|所以什麼都沒變。|試試上面的範例。"},"contact":{"h":"你找到出口了","p":"如果你|也在做|後端、|檢索|或語音|相關的|東西，|歡迎|寫信給我。","copy":"複製信箱","copied":"已複製","failed":"請直接選取信箱複製"},"rooms":{"rag":"混合檢索","voice":"語音通話","health":"健康資料","fire":"火災偵測","game":"像素遊戲","cat":"貓咪實驗室","food":"食伴 AI","about":"關於我","contact":"聯絡"}}</script>
+<script type="application/json" id="copy">{"lights":["開燈","關燈"],"plan":{"label":"我的作品，一棟建築模型","help":"點走廊放火，|R-17~會改道。|點房間|看作品。","burn":"點火","clear":"滅火","again":"重來","ready":"距離出口~{n}~步","walking":"前往出口，|剩~{n}~步","out":"R-17~已離開","blocked":"無路可走，|先滅火"},"cat":{"h":["Cat Future Lab"],"p":["用一句話|操作網站。|模型只能從|固定清單|提出動作，|程式檢查後，|由你接受、|拒絕|或復原。","在這裡試試。|本頁以|簡單規則|代替模型。"],"tools":"JavaScript、Node.js、Three.js","label":"輸入指令","placeholder":"把燈打開","send":"送出","tries":["把燈打開","點火","放大文字","看遊戲"],"triesLabel":"範例","idle":"接受後才會執行。","accept":"接受","reject":"拒絕","undo":"復原","say":{"lights_off":"關燈？","lights_on":"開燈？","fire":"在封面點火？","clear":"全部滅火？","bigger":"放大文字？","smaller":"恢復文字大小？","go":"前往「{t}」？"},"done":"完成。","rejected":"已拒絕。","undone":"已復原。","unknown":"不在允許的動作內，|未執行。"},"contact":{"h":"出口","p":"聊後端、|檢索或語音，|歡迎來信。","copy":"複製信箱","copied":"已複製","failed":"請手動複製"},"rooms":{"rag":"混合檢索","voice":"即時語音","health":"健康資料","fire":"火災偵測","game":"像素遊戲","cat":"貓咪實驗室","food":"食伴 AI","about":"關於","contact":"聯絡"}}</script>
 </body>
 </html>

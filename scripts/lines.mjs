@@ -7,17 +7,18 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const base = process.argv[2] || 'http://localhost:8080';
 const widths = [320, 360, 375, 390, 430, 600, 768, 900, 1024, 1280, 1440, 1920];
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 let bad = 0;
 async function audit(path, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(base + path);
+  await page.waitForSelector('.plan-controls:not([hidden])', { timeout: 20000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
   const issues = await page.evaluate(() => {
     const out = [];
     if (document.documentElement.scrollWidth > innerWidth) out.push(`page is ${document.documentElement.scrollWidth}px wide`);
-    for (const el of document.querySelectorAll('h1 .line,h2,h3,h4,p,dd,dt,figcaption,.room span,button,nav a,.email,label,.tag,.exit')) {
+    for (const el of document.querySelectorAll('h1 .line,h2,h3,h4,p,dd,dt,figcaption,.lead,button,nav a:not(.room),.email,label,.tag')) {
       if (!el.offsetParent || el.matches('.sr')) continue;
       const lines = [];
       const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -37,7 +38,7 @@ async function audit(path, width) {
       if (!lines.length) continue;
       if (lines.at(-1).right > innerWidth) out.push(`off screen: ${lines.at(-1).text}`);
       if (lines.length < 2) continue;
-      const one = el.matches('.line,button,nav a,.room span,.tag,.exit,dt');
+      const one = el.matches('.line,button,nav a,.tag,dt');
       const text = lines.map(l => l.text.trim());
       if (one && !el.matches('dt')) { out.push(`should be one line: ${text.join(' / ')}`); continue; }
       const w = lines.map(l => l.right - l.left);
@@ -50,13 +51,14 @@ async function audit(path, width) {
         if (i < lines.length - 1 && w[i] < max * .55) out.push(`ragged: ${text[i]} / ${text[i + 1]}`);
       });
     }
-    for (const room of document.querySelectorAll('.room')) {
-      const img = room.querySelector('img');
-      if (!img) continue;
-      const range = document.createRange();
-      range.selectNodeContents(room.querySelector('span'));
-      const a = range.getBoundingClientRect(), b = img.getBoundingClientRect();
-      if (a.right > b.left && a.left < b.right && a.bottom > b.top + 1 && a.top < b.bottom) out.push(`picture covers the label: ${room.textContent}`);
+    // Text blocks that must never touch each other.
+    const boxes = q => {
+      const list = [], walk = document.createTreeWalker(document.querySelector(q), NodeFilter.SHOW_TEXT), range = document.createRange();
+      while (walk.nextNode()) if (walk.currentNode.data.trim()) { range.selectNodeContents(walk.currentNode); list.push(...range.getClientRects()); }
+      return list;
+    };
+    for (const [p, q] of [['h1', '.intro'], ['.fire-story h3', 'figcaption'], ['.fire-story h3', '.fire-story .copy'], ['.atlas h3', '.regions'], ['.top nav', '.switches']]) {
+      if (boxes(p).some(a => boxes(q).some(b => a.right > b.left && a.left < b.right && a.bottom > b.top + 1 && a.top < b.bottom - 1))) out.push(`overlap: ${p} and ${q}`);
     }
     return out;
   });

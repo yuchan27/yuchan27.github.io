@@ -1,4 +1,4 @@
-Copyright 2025 The Chiron GoRound TC Project Authors (https://github.com/chiron-fonts/chiron-go-round-tc)
+Copyright 2025 The Chiron Hei HK Project Authors (https://github.com/chiron-fonts/chiron-hei-hk).
 
 This Font Software is licensed under the SIL Open Font License,
 Version 1.1.

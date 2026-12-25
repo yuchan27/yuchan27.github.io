@@ -6,9 +6,9 @@ Personal site of Yu-Cheng Chien (yuchan), a fourth-year CSIE student at NKUST wh
 
 ## The idea
 
-The site is an evacuation plan. Each room is a project. A breadth-first search, the same kind used in [Fire Vision Command Center](https://github.com/yuchan27/Vision-Communication-Routing-based-on-Sensor-Fusion), leads R-17, the knight from [Wasteland Recycler](https://github.com/yuchan27/Game), to the exit. Visitors can set corridors on fire and he finds another way.
+A magazine about one building, seen at night. The cover is a 3D model in which each room is a project. A breadth-first search, as in [Fire Vision Command Center](https://github.com/yuchan27/Vision-Communication-Routing-based-on-Sensor-Fusion), leads R-17, the knight from [Wasteland Recycler](https://github.com/yuchan27/Game), to the exit. Visitors set corridors on fire and he finds another way. Colour comes only from light: green is the way out, orange is fire.
 
-Other things to try: a light switch, a camera and model comparison, a region picker for the game, and typed commands that are proposed, checked and then accepted, as in [Cat Future Lab](https://github.com/yuchan27/Anime_Cat).
+Inside: a camera and model comparison, a map of the game to move across, and typed commands that are proposed, checked and then accepted, as in [Cat Future Lab](https://github.com/yuchan27/Anime_Cat). The light switch turns the night edition into a daylight one.
 
 ## Editing
 
@@ -16,27 +16,28 @@ Other things to try: a light switch, a camera and model comparison, a region pic
 | --- | --- |
 | `src/content.mjs` | All copy, in English and Chinese |
 | `scripts/build.mjs` | The page template |
+| `src/scene.js` | The cover model (Three.js), bundled into `assets/scene.js` |
+| `assets/site.css`, `assets/site.js` | Styles and the other interactions |
 | `index.html`, `zh/index.html` | Built pages. Don't edit by hand |
-| `assets/site.css`, `assets/site.js` | Styles and interaction |
-| `assets/language.js` | Remembers the language and the light switch |
 
 ```sh
-npm run build   # after changing copy or the template
-npm test        # links, images, fonts, pages up to date
-npm start       # http://localhost:8080
-npm run lines   # line-break audit, needs Playwright and a running server
+npm run build    # after changing copy or the template
+npm test         # links, images, fonts, pages up to date
+npm start        # http://localhost:8080
+npm install && npm run bundle   # after changing src/scene.js
+npm run lines    # line-break audit, needs Playwright and `npm start`
 ```
 
-There is nothing to install for the first three. GitHub Pages publishes `main` from the root.
+GitHub Pages publishes `main` from the root, including the built files.
 
 ### Line breaks
 
-Chinese text breaks only where the copy has a `|`, after punctuation, or at a space. `~` is a space that never breaks. `npm run lines` measures every line at 12 widths from 320 to 1920px and reports short last lines, split phrases and overflow.
+Chinese text breaks only where the copy has a `|`, after punctuation, or at a space. `~` is a space that never breaks. `npm run lines` measures every line at 12 widths from 320 to 1920px and reports short last lines, split phrases, overlaps and overflow.
 
 ### Fonts
 
-National Park and Chiron GoRound TC, both under the SIL Open Font License, are cut down to the characters the site uses. If new Chinese copy needs more, `npm test` says so; then run `scripts/fonts.py`.
+Newsreader, Hanken Grotesk, Chiron Sung HK and Chiron Hei HK, all under the SIL Open Font License, are cut down to the characters the site uses. If new Chinese copy needs more, `npm test` says so; then run `scripts/fonts.py`.
 
 ## Notes
 
-Projects without a code link are private, so the site only describes how they work. The site makes no network calls beyond its own files and has no tracking.
+Without WebGL or JavaScript, the rooms become a plain list of links. Projects without a code link are private, so the site only describes them. There is no tracking and nothing is loaded from other sites.
